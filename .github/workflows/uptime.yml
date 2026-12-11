@@ -69,6 +69,18 @@ jobs:
             curl -sS --fail-with-body -H 'Content-Type: application/json' -d @- https://exp.host/--/api/v2/push/send |
             jq -e '., .data[0].status == "ok"'
 
+      # One small file per check. The app lists them with their times (the name says up or down).
+      - name: Record this check
+        if: always() && steps.check.outputs.state != ''
+        run: echo "${{ steps.check.outputs.state }}" > check.txt
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.check.outputs.state != ''
+        with:
+          name: uptime-${{ steps.check.outputs.state }}
+          path: check.txt
+          # About 3 days of checks, which is plenty for the app's list
+          retention-days: 3
+
       # This step's result is how the next run knows the site was down
       - name: Site is down
         if: steps.check.outputs.state == 'down'
