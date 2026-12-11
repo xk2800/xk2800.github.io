@@ -8,6 +8,7 @@ import { ArrowLeft, Award, ChevronDown, ChevronUp } from "lucide-react";
 const pageTabTitle = "Project Archive | Xavier Khew";
 
 import { getArchive } from "../lib/sanity";
+import { linkClick } from "../lib/track";
 
 const archive = await getArchive();
 
@@ -126,7 +127,7 @@ const cols =
                             </span>
                             {a.url ? (
                               <span>
-                                <a class="squiggle-link" href={a.url} target="_blank" rel="noopener noreferrer">
+                                <a class="squiggle-link" href={a.url} target="_blank" rel="noopener noreferrer" data-umami-event={linkClick(a.title)}>
                                   {a.title}
                                 </a>
                               </span>
@@ -163,12 +164,13 @@ const cols =
       <div class="flex flex-wrap items-center justify-between gap-4">
         <Credit />
         <div class="flex items-center gap-5">
-          <a class="footer-link" href="https://github.com/xk2800">
+          <a class="footer-link" href="https://github.com/xk2800" data-umami-event={linkClick("GitHub")}>
             Github
           </a>
           <a
             class="footer-link"
             href="https://www.linkedin.com/in/xavier-khew/"
+            data-umami-event={linkClick("LinkedIn")}
           >
             LinkedIn
           </a>

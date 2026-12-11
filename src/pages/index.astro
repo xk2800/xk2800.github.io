@@ -12,6 +12,7 @@ import { MapPin } from "lucide-react";
 
 import { pill } from "../lib/pill";
 import { getContact, getNavigation } from "../lib/sanity";
+import { linkClick } from "../lib/track";
 
 const pageTabTitle = "Xavier Khew";
 const { email } = await getContact();
@@ -66,6 +67,7 @@ const sectionComponents = {
       <div class="rise mt-8 flex flex-wrap gap-3" style="--i:4">
         <a
           href={`mailto:${email}`}
+          data-umami-event={linkClick("Say hello")}
           class={`${pill} bg-primaryCTAColor text-backgroundColor hover:bg-primaryCTAColorHover`}
         >
           Say hello
@@ -109,6 +111,7 @@ const sectionComponents = {
         <a
           class="footer-link transition-transform duration-150 ease-out hover:-translate-y-0.5"
           href="https://github.com/xk2800"
+          data-umami-event={linkClick("GitHub")}
         >
           <img
             src="/GitHub_Invertocat_Black.svg"
@@ -119,6 +122,7 @@ const sectionComponents = {
         <a
           class="footer-link transition-transform duration-150 ease-out hover:-translate-y-0.5"
           href="https://www.linkedin.com/in/xavier-khew/"
+          data-umami-event={linkClick("LinkedIn")}
         >
           <img src="/InBug-Black.png" alt="LinkedIn" class="h-6 w-[1.65rem]" />
         </a>

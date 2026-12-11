@@ -1,0 +1,75 @@
+name: Site down alert
+
+# Sends a notification to the Backstage Console app when the website stops loading, and again when it's back
+on:
+  schedule:
+    # Every 10 minutes, away from the top of the hour when GitHub is busiest. Runs can still be late.
+    - cron: "3-59/10 * * * *"
+  # To try it: run by hand with an address that doesn't exist
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address to check
+        default: https://xavierkhew.com
+
+concurrency:
+  group: uptime
+
+permissions:
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the website
+        id: check
+        env:
+          URL: ${{ inputs.url || 'https://xavierkhew.com' }}
+          # The same secret as the rebuild notifications
+          EXPO_PUSH_TOKEN: ${{ secrets.EXPO_PUSH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Three tries, so a brief blip doesn't raise an alert
+          state=down
+          for attempt in 1 2 3; do
+            if curl -fsSL -o /dev/null --max-time 20 "$URL"; then
+              state=up
+              break
+            fi
+            [ "$attempt" = 3 ] || sleep 30
+          done
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+          # The previous run was "down" if its "Site is down" step ran
+          last=$(gh run list --workflow uptime.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          before=up
+          if [ -n "$last" ]; then
+            ran=$(gh run view "$last" --json jobs -q '.jobs[].steps[] | select(.name == "Site is down") | .conclusion')
+            [ "$ran" != success ] || before=down
+          fi
+          echo "Before: $before. Now: $state."
+
+          # Only a change is worth a notification
+          [ "$state" != "$before" ] || exit 0
+          if [ -z "$EXPO_PUSH_TOKEN" ]; then
+            echo "No EXPO_PUSH_TOKEN secret, so nothing to send."
+            exit 0
+          fi
+          if [ "$state" = down ]; then
+            title="Website is down 🔴"
+            body="$URL isn't loading."
+          else
+            title="Website is back up ✅"
+            body="$URL is loading again."
+          fi
+          jq -n --arg to "$EXPO_PUSH_TOKEN" --arg title "$title" --arg body "$body" \
+            '[{to: $to, title: $title, body: $body, channelId: "default", priority: "high"}]' |
+            curl -sS --fail-with-body -H 'Content-Type: application/json' -d @- https://exp.host/--/api/v2/push/send |
+            jq -e '., .data[0].status == "ok"'
+
+      # This step's result is how the next run knows the site was down
+      - name: Site is down
+        if: steps.check.outputs.state == 'down'
+        run: echo "The website did not load."

@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Chip from "../Chip.astro";
 import { getProjects } from "../../lib/sanity";
+import { projectClick } from "../../lib/track";
 
 // `first`: whether this section sits at the top of the content column
 const { first } = Astro.props;
@@ -21,6 +22,7 @@ const more = projects.filter((p) => !p.featured);
       <article>
         <a
           href={p.live ?? p.source}
+          data-umami-event={projectClick(p.title, p.live ? "site" : "source")}
           target="_blank"
           rel="noopener noreferrer"
           class="group block overflow-hidden rounded-xl border border-baseTextColor/10 bg-white transition-[border-color] duration-200 ease-out hover:border-baseTextColor/25"
@@ -50,6 +52,7 @@ const more = projects.filter((p) => !p.featured);
           {p.live && (
             <a
               href={p.live}
+              data-umami-event={projectClick(p.title, "site")}
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-1.5 text-primaryCTAColor no-underline hover:text-primaryCTAColorHover"
@@ -66,6 +69,7 @@ const more = projects.filter((p) => !p.featured);
           {p.source && (
             <a
               href={p.source}
+              data-umami-event={projectClick(p.title, "source")}
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-1.5 text-baseTextColor no-underline hover:text-primaryCTAColor"
@@ -116,6 +120,7 @@ const more = projects.filter((p) => !p.featured);
             {p.live && (
               <a
                 href={p.live}
+                data-umami-event={projectClick(p.title, "site")}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group inline-flex items-center gap-1.5 text-primaryCTAColor no-underline hover:text-primaryCTAColorHover"
@@ -132,6 +137,7 @@ const more = projects.filter((p) => !p.featured);
             {p.source && (
               <a
                 href={p.source}
+                data-umami-event={projectClick(p.title, "source")}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group inline-flex items-center gap-1.5 text-baseTextColor no-underline hover:text-primaryCTAColor"

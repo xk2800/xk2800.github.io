@@ -2,6 +2,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { pill } from "../../lib/pill";
 import { getContact } from "../../lib/sanity";
+import { linkClick } from "../../lib/track";
 
 // `first`: whether this section sits at the top of the content column
 const { first } = Astro.props;
@@ -22,6 +23,7 @@ const { email, headline, blurb } = await getContact();
   <div class="mt-8 flex flex-wrap items-center gap-3">
     <a
       href={`mailto:${email}`}
+      data-umami-event={linkClick("Say hello")}
       class={`${pill} group bg-primaryCTAColor text-backgroundColor hover:bg-primaryCTAColorHover`}
     >
       Say hello{" "}
@@ -35,6 +37,7 @@ const { email, headline, blurb } = await getContact();
     <button
       type="button"
       id="copy-email"
+      data-umami-event={linkClick("Copy email")}
       data-email={email}
       class={`${pill} inline-flex items-center gap-2 border border-baseTextColor/15 hover:border-baseTextColor/40 data-[copied]:border-primaryCTAColor/50`}
     >

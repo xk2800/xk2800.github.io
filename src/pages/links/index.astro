@@ -5,6 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import "@/styles/global.css";
 import { ArrowUpRight, Link, icons as lucideIcons } from "lucide-react";
 import { getLinksPage } from "../../lib/sanity";
+import { linksPageClick } from "../../lib/track";
 
 const pageTabTitle = "Links | Xavier Khew";
 const { email, website, socials, referrals } = await getLinksPage();
@@ -47,6 +48,7 @@ const arrow =
     <nav aria-label='Find me elsewhere' class='mt-10'>
       <a
         href={website.url}
+        data-umami-event={linksPageClick(website.title)}
         target='_blank'
         rel='noopener noreferrer'
         style='--i:1'
@@ -68,7 +70,7 @@ const arrow =
             const Icon = lucide(s.lucideIcon) ?? (s.icon ? undefined : Link);
             return (
             <li class='rise' style={`--i:${2 + i}`}>
-              <a href={s.url} target='_blank' rel='noopener noreferrer' class={pill}>
+              <a href={s.url} target='_blank' rel='noopener noreferrer' class={pill} data-umami-event={linksPageClick(s.label)}>
                 {Icon ? (
                   <span aria-hidden='true' class='flex shrink-0 text-baseTextColor transition-colors duration-150 group-hover:text-primaryCTAColor'>
                     <Icon size={20} className='transform-none! transition-none!' />
@@ -88,7 +90,7 @@ const arrow =
         }
         <li class='rise flex gap-2' style={`--i:${2 + socials.length}`}>
           <div class='min-w-0 flex-1'>
-            <a href={`mailto:${email}`} class={pill}>
+            <a href={`mailto:${email}`} class={pill} data-umami-event={linksPageClick('Email')}>
               <svg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24' class='shrink-0 text-baseTextColor transition-colors duration-150 group-hover:transform-none group-hover:text-primaryCTAColor'>
                 <rect width='20' height='16' x='2' y='4' rx='2'></rect><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'></path>
               </svg>
@@ -100,6 +102,7 @@ const arrow =
           <button
             type='button'
             id='copy-btn'
+            data-umami-event={linksPageClick('Copy email')}
             data-email={email}
             aria-label='Copy email address'
             class='grid size-14 shrink-0 place-items-center rounded-full border border-baseTextColor/10 bg-white text-subTextColor transition-[transform,translate,scale,rotate,background-color,border-color,color] duration-150 ease-out hover:border-primaryCTAColor/40 hover:text-primaryCTAColor active:scale-95 data-[copied]:border-primaryCTAColor data-[copied]:bg-primaryCTAColor data-[copied]:text-backgroundColor'
@@ -122,6 +125,7 @@ const arrow =
             <li>
               <a
                 href={r.url}
+                data-umami-event={linksPageClick(r.title)}
                 target='_blank'
                 rel='noopener noreferrer sponsored'
                 class='group flex items-center justify-between gap-4 rounded-[50px] border border-baseTextColor/10 bg-white py-3.5 pr-5 pl-7 no-underline transition-[transform,translate,scale,rotate,border-color] duration-150 ease-out hover:border-primaryCTAColor/40 active:scale-[0.98]'
