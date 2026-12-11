@@ -1,13 +1,32 @@
 ---
 import { getStatus } from "../lib/sanity";
 
-const { text, dot } = await getStatus();
+const { text, dot, next } = await getStatus();
 ---
 
-<span class="inline-flex items-center gap-2 text-baseTextColor">
+<span
+  class="inline-flex items-center gap-2 text-baseTextColor"
+  data-next-from={next?.from}
+  data-next-text={next?.text}
+  data-next-dot={next?.dot}
+>
   <span class="relative inline-flex size-2" aria-hidden="true">
     <span class="ping-soft absolute inset-0 rounded-full bg-primaryCTAColor"></span>
-    <span class:list={["relative size-2 rounded-full", dot]}></span>
+    <span class:list={["relative size-2 rounded-full", dot]} data-dot={dot}></span>
   </span>
-  {text}
+  <span data-text>{text}</span>
 </span>
+
+<script>
+  // A scheduled status takes over at its time, without waiting for the site to be rebuilt
+  // astro:page-load also fires after moving between pages without a full reload
+  document.addEventListener("astro:page-load", () => {
+    for (const badge of document.querySelectorAll<HTMLElement>("[data-next-from]")) {
+      const { nextFrom, nextText, nextDot } = badge.dataset;
+      if (Date.now() < Date.parse(nextFrom!)) continue;
+      const dot = badge.querySelector<HTMLElement>("[data-dot]")!;
+      dot.classList.replace(dot.dataset.dot!, nextDot!);
+      badge.querySelector("[data-text]")!.textContent = nextText!;
+    }
+  });
+</script>

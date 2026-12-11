@@ -46,6 +46,30 @@ export const profile = defineType({
         ),
     }),
     defineField({
+      name: "scheduledStatus",
+      title: "Scheduled status",
+      description:
+        "Optional. From this time the website shows this instead of the status above. Remove it before changing the status by hand afterwards.",
+      type: "object",
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: "status", type: "string", options: { list: statusOptions } }),
+        defineField({
+          name: "detail",
+          description: "Replaces the [brackets] in the status.",
+          type: "string",
+          hidden: ({ parent }) => !needsDetail.includes(parent?.status as string),
+        }),
+        defineField({ name: "from", title: "Switch at", type: "datetime" }),
+      ],
+      validation: (r) =>
+        r.custom((value?: { status?: string; detail?: string; from?: string }) => {
+          if (!value) return true;
+          if (!value.status || !value.from) return "Choose a status and a time, or remove the schedule";
+          return needsDetail.includes(value.status) && !value.detail?.trim() ? "This status needs a detail" : true;
+        }),
+    }),
+    defineField({
       name: "headline",
       title: "Contact headline",
       description: "Home page → Contact section: the large line under the “Contact” heading.",

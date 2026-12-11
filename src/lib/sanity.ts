@@ -92,19 +92,35 @@ export async function getContact() {
   return { email: c.email, headline: c.headline, blurb: c.blurb };
 }
 
+// null if the key is unknown or its detail is missing
+// detail: GROQ returns null for a field that isn't set
+function badge(key: string, detail?: string | null) {
+  const status = statuses[key];
+  const filled = detail?.trim() ?? "";
+  if (!status || (status.text.includes("%s") && !filled)) return null;
+  // Function form: a "$" in the detail stays literal
+  return { dot: status.dot, text: status.text.replace("%s", () => filled) };
+}
+
 export async function getStatus() {
-  const p = await client.fetch<{ status?: string; statusDetail?: string } | null>(
-    `*[_id == "profile"][0]{ status, statusDetail }`,
-  );
+  const p = await client.fetch<{
+    status?: string;
+    statusDetail?: string;
+    scheduledStatus?: { status?: string; detail?: string; from?: string };
+  } | null>(`*[_id == "profile"][0]{ status, statusDetail, scheduledStatus }`);
   // "open" until a status is first published in Sanity
   const key = p?.status || "open";
-  const status = statuses[key];
-  const detail = p?.statusDetail?.trim() ?? "";
-  if (!status || (status.text.includes("%s") && !detail)) {
-    throw new Error(`Sanity "profile" status "${key}" is unknown or missing its detail`);
-  }
-  // Function form: a "$" in the detail stays literal
-  return { dot: status.dot, text: status.text.replace("%s", () => detail) };
+  const current = badge(key, p?.statusDetail);
+  if (!current) throw new Error(`Sanity "profile" status "${key}" is unknown or missing its detail`);
+
+  // An incomplete schedule is ignored rather than failing the build
+  const s = p?.scheduledStatus;
+  const next = s?.status && s.from ? badge(s.status, s.detail) : null;
+  if (!next) return { ...current, next: undefined };
+  // Already due: it is the status. Otherwise the page switches to it by itself (Status.astro).
+  return Date.parse(s!.from!) <= Date.now()
+    ? { ...next, next: undefined }
+    : { ...current, next: { ...next, from: s!.from! } };
 }
 
 type Project = {
