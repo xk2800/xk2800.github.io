@@ -46,3 +46,34 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Push notification to the Backstage Console app
+  notify:
+    needs: [build, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    # A notification that fails to send must not mark the deploy as failed
+    continue-on-error: true
+    permissions: {}
+    steps:
+      - name: Tell the phone the rebuild finished
+        env:
+          # From the app: Settings → Set up rebuild notifications
+          EXPO_PUSH_TOKEN: ${{ secrets.EXPO_PUSH_TOKEN }}
+          RESULT: ${{ needs.deploy.result }}
+        run: |
+          if [ -z "$EXPO_PUSH_TOKEN" ]; then
+            echo "No EXPO_PUSH_TOKEN secret, so nothing to send."
+            exit 0
+          fi
+          if [ "$RESULT" = success ]; then
+            title="Website rebuilt"
+            body="It can take a few minutes to show."
+          else
+            title="Website rebuild failed"
+            body="Your latest changes are not live."
+          fi
+          jq -n --arg to "$EXPO_PUSH_TOKEN" --arg title "$title" --arg body "$body" \
+            '[{to: $to, title: $title, body: $body, channelId: "default", priority: "high"}]' |
+            curl -sS --fail-with-body -H 'Content-Type: application/json' -d @- https://exp.host/--/api/v2/push/send |
+            jq -e '., .data[0].status == "ok"'
