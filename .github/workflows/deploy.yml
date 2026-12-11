@@ -67,8 +67,8 @@ jobs:
             exit 0
           fi
           if [ "$RESULT" = success ]; then
-            title="Website rebuilt"
-            body="It can take a few minutes to show."
+            title="Website is live ✅"
+            body="Done building. If you don't see the change yet, refresh in a few minutes."
           else
             title="Website rebuild failed"
             body="Your latest changes are not live."
