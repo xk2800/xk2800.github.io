@@ -1,0 +1,147 @@
+---
+import Credit from "../components/Credit.astro";
+import Layout from "../layouts/Layout.astro";
+import "@/styles/global.css";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+
+import { pill } from "../lib/pill";
+import { getContact } from "../lib/sanity";
+import { linkClick } from "../lib/track";
+
+const pageTabTitle = "XK Digital Labs | Xavier Khew";
+const email = "buildlahdigital@gmail.com";
+
+// Public business details, as registered with SSM (Companies Commission of Malaysia)
+const details: { label: string; value: string[] }[] = [
+  { label: "Business name", value: ["XK DIGITAL LABS"] },
+  { label: "Registration no.", value: ["202603335793 (KT0627453-H)"] },
+  {
+    label: "Business type",
+    value: ["Sole proprietorship (Pemilikan Tunggal)"],
+  },
+  {
+    label: "Registered with",
+    value: ["Companies Commission of Malaysia (SSM)"],
+  },
+  { label: "Date of registration", value: ["21 December 2026"] },
+  { label: "Location", value: ["47650 Subang Jaya, Selangor, Malaysia"] },
+];
+---
+
+<Layout title={pageTabTitle}>
+  <div class="mx-auto max-w-3xl">
+    <a
+      href="/"
+      class="rise group sweep-first inline-flex w-fit items-center gap-2 text-sm font-medium text-baseTextColor no-underline transition-transform duration-150 ease-out active:scale-[0.98]"
+      style="--i:0"
+      transition:animate="slide"
+    >
+      <span
+        aria-hidden="true"
+        class="relative inline-block transition-transform duration-150 ease-out group-hover:-translate-x-0.5"
+      >
+        <ArrowLeft className="transform-none! transition-none!" />
+        <span class="sweep-arrow">
+          <ArrowLeft className="transform-none! transition-none!" />
+        </span>
+      </span>
+      <span class="sweep-text">Xavier Khew</span>
+    </a>
+
+    <h1
+      style="--i:1"
+      class="rise mt-8 text-xl font-semibold tracking-tight text-baseTextCTAColor lg:text-2xl"
+    >
+      XK Digital Labs
+    </h1>
+    <p
+      style="--i:2"
+      class="rise mt-3 max-w-xl text-sm leading-relaxed text-subTextColor"
+    >
+      A digital software company in Malaysia. We design and build apps for iOS,
+      Android and the web.
+    </p>
+
+    <section
+      style="--i:3"
+      class="rise mt-12"
+      aria-labelledby="business-details"
+    >
+      <h2
+        id="business-details"
+        class="border-b border-baseTextColor/15 pb-3 text-xs font-medium text-subTextColor"
+      >
+        Business details
+      </h2>
+      <dl>
+        {details.map((d) => (
+          <div class="grid grid-cols-1 gap-1 border-b border-baseTextColor/10 py-4 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-6">
+            <dt class="text-xs text-subTextColor">{d.label}</dt>
+            <dd class="text-sm font-medium text-baseTextCTAColor">
+              {d.value.map((line, n) => (
+                <>
+                  {n > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </dd>
+          </div>
+        ))}
+        <div class="grid grid-cols-1 gap-1 border-b border-baseTextColor/10 py-4 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-6">
+          <dt class="text-xs text-subTextColor">Contact</dt>
+          <dd class="text-sm font-medium text-baseTextCTAColor">
+            <a
+              class="squiggle-link"
+              href={`mailto:${email}`}
+              data-umami-event={linkClick("Labs email")}
+            >
+              {email}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="rise mt-10" style="--i:4">
+      <a
+        href={`mailto:${email}`}
+        data-umami-event={linkClick("Labs get in touch")}
+        class={`${pill} group bg-primaryCTAColor text-backgroundColor hover:bg-primaryCTAColorHover`}
+      >
+        Get in touch{" "}
+        <span
+          aria-hidden="true"
+          class="inline-block transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        >
+          <ArrowUpRight className="transform-none! transition-none!" />
+        </span>
+      </a>
+    </div>
+
+    <footer class="mt-24 border-t border-baseTextColor/10 pt-8 text-xs text-subTextColor">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <Credit />
+        <div class="flex items-center gap-5">
+          <a
+            class="footer-link"
+            href="https://github.com/xk2800"
+            data-umami-event={linkClick("GitHub")}
+          >
+            Github
+          </a>
+          <a
+            class="footer-link"
+            href="https://www.linkedin.com/in/xavier-khew/"
+            data-umami-event={linkClick("LinkedIn")}
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <p class="mt-6">
+        © {new Date().getFullYear()} XK DIGITAL LABS (Company No. 202603335793
+        (KT0627453-H))
+      </p>
+    </footer>
+  </div>
+</Layout>

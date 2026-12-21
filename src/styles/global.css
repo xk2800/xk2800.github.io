@@ -1,0 +1,475 @@
+@import 'tailwindcss' source('../');
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  /* v4's built-in container caps the width at every breakpoint; undo that below 1400px */
+  @media (width >= --theme(--breakpoint-xs)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --text-*: initial;
+  --text-2xs: 0.75rem;
+  --text-xs: 1rem;
+  --text-sm: 1.125rem;
+  --text-base: 1.25rem;
+  --text-lg: 1.375rem;
+  --text-xl: 2.25rem;
+  --text-2xl: 3rem;
+
+  --breakpoint-xs: 334px;
+
+  --color-backgroundColor: #f3f4f6;
+  --color-baseTextColor: #181818;
+  --color-baseTextCTAColor: #0f0f0f;
+  --color-subTextColor: #4e4e4e;
+  --color-subTextColorHover: #6b7280;
+  --color-primaryCTAColor: #9b111a;
+  --color-primaryCTAColorHover: #740c13;
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  --font-lexendDeca: Lexend Deca, sans-serif;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  Named spacing, for padding and margin only (e.g. py-xxl, mb-s).
+  Not --spacing-*: names like xl there would also change widths such as max-w-xl.
+*/
+@theme {
+  --boxspace-xxxxs: 8px;
+  --boxspace-xxxs: 12px;
+  --boxspace-xxs: 16px;
+  --boxspace-xs: 24px;
+  --boxspace-s: 36px;
+  --boxspace-m: 48px;
+  --boxspace-l: 56px;
+  --boxspace-xl: 72px;
+  --boxspace-xxl: 96px;
+  --boxspace-xxxl: 120px;
+}
+
+@utility p-* {
+  padding: --value(--boxspace-*);
+}
+@utility px-* {
+  padding-inline: --value(--boxspace-*);
+}
+@utility py-* {
+  padding-block: --value(--boxspace-*);
+}
+@utility pt-* {
+  padding-top: --value(--boxspace-*);
+}
+@utility pb-* {
+  padding-bottom: --value(--boxspace-*);
+}
+@utility pl-* {
+  padding-left: --value(--boxspace-*);
+}
+@utility pr-* {
+  padding-right: --value(--boxspace-*);
+}
+@utility m-* {
+  margin: --value(--boxspace-*);
+}
+@utility mx-* {
+  margin-inline: --value(--boxspace-*);
+}
+@utility my-* {
+  margin-block: --value(--boxspace-*);
+}
+@utility mt-* {
+  margin-top: --value(--boxspace-*);
+}
+@utility mb-* {
+  margin-bottom: --value(--boxspace-*);
+}
+@utility ml-* {
+  margin-left: --value(--boxspace-*);
+}
+@utility mr-* {
+  margin-right: --value(--boxspace-*);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* --primary: 222.2 47.4% 11.2%; */
+    --primary: 356, 80%, 34%;
+    /* --primary-foreground: 210 40% 98%; */
+    --primary-foreground: 220, 14%, 96%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-lexendDeca leading-[1.4];
+  }
+  body {
+    @apply bg-backgroundColor text-baseTextColor;
+    font-family: "Lexend Deca Variable", sans-serif;
+  }
+
+  a {
+    @apply underline duration-700 underline-offset-2 hover:duration-700 hover:decoration-wavy;
+  }
+
+  .experiences-load {
+    @apply md:flex md:columns-2 mb-s last:mb-0;
+  }
+
+  .projects-load {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-6 mb-xl last:mb-12;
+  }
+
+  .footer-link {
+    @apply text-base no-underline text-primaryCTAColor hover:text-primaryCTAColorHover pl-xxs first:p-0;
+  }
+
+  .sticky-mobile-titles {
+    @apply sticky -mx-6 px-6 top-0 z-20 w-screen text-lg font-medium lg:text-xl py-xxs lg:hidden backdrop-blur-sm bg-transparent;
+  }
+}
+
+@layer components {
+  a:hover svg {
+    transform: translateX(5px);
+    transition: 0.15s;
+  }
+
+  a svg {
+    /* transform: translateX(5px); */
+    transition: 0.15s;
+  }
+
+  a:hover.icon-left svg {
+    transform: translateX(-5px);
+    transition: 0.15s;
+  }
+
+  a.icon-left svg {
+    /* transform: translateX(5px); */
+    transition: 0.15s;
+  }
+}
+
+/* Motion (ported from the Magic Patterns design) */
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* .rise: opening content settles in, staggered by --i (50ms a step).
+   `backwards` not `both`, so hover/press transforms still work afterwards. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 280ms var(--ease-out-strong) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+/* Accordion panel: height + opacity via grid rows, content slides down 4px */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 220ms var(--ease-out-strong), opacity 220ms var(--ease-out-strong);
+}
+.acc-panel > .acc-inner {
+  min-height: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition: transform 220ms var(--ease-out-strong);
+}
+[data-open] > .acc-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+[data-open] > .acc-panel > .acc-inner {
+  transform: none;
+}
+
+/* Chips fade up one after another when a panel opens */
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+[data-open] .chip-in {
+  animation: chip-in 200ms var(--ease-out-strong) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 30ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  [data-open] .chip-in {
+    animation: none;
+  }
+  .acc-panel,
+  .acc-panel > .acc-inner {
+    transition: none;
+  }
+}
+
+/* Home motion */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.45; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.ping-soft { animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* A section heading you were sent to (URL hash) glows brand red, then settles */
+@keyframes flash { 0%, 45% { color: #9b111a; } }
+.flash { animation: flash 1.4s ease-out 0.2s backwards; }
+
+/* Icon / label swap (Copy -> Copied) */
+@keyframes swap-in { from { opacity: 0; transform: scale(0.8); } }
+.swap-in { animation: swap-in 150ms var(--ease-out-strong); }
+
+/* Reveal on first scroll into view; rules draw from the left. Only hidden when JS can run. */
+.reveal { transition: opacity 280ms var(--ease-out-strong), transform 280ms var(--ease-out-strong); }
+.section-heading::after { transform-origin: left; transition: transform 300ms var(--ease-out-strong) 50ms; }
+@media (scripting: enabled) {
+  .reveal:not(.in) { opacity: 0; transform: translateY(12px); }
+  .section-heading:not(.in)::after { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping-soft, .flash, .swap-in { animation: none; }
+  .reveal:not(.in) { opacity: 1; transform: none; }
+  .reveal, .section-heading::after { transition: none; }
+}
+
+/* Blinking cursor after the dead URL on the 404 */
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1.1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
+/* Inline text link: straight line is swapped for a squiggle, left to right, on hover */
+.squiggle-link, .about-links a {
+  position: relative;
+  text-decoration: none;
+}
+/* Red sweeps over the text, left to right; use on a span inside a .group link for hover on the whole link */
+.squiggle-link, .about-links a,
+.sweep-text {
+  color: transparent;
+  /* red layer sweeps over the base text colour, left to right */
+  background-image: linear-gradient(#9b111a, #9b111a), linear-gradient(#181818, #181818);
+  background-repeat: no-repeat;
+  background-size: 0% 100%, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.squiggle-link:hover, .about-links a:hover,
+.group:hover .sweep-text {
+  background-size: 100% 100%, 100% 100%;
+}
+.squiggle-link::before, .about-links a::before,
+.squiggle-link::after, .about-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  transition: clip-path 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.squiggle-link::before, .about-links a::before {
+  bottom: -3px;
+  height: 1px;
+  background: rgba(24, 24, 24, 0.3);
+  clip-path: inset(0 0 0 0);
+}
+.squiggle-link::after, .about-links a::after {
+  bottom: -6px;
+  height: 4px;
+  background: #9b111a;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath d='M0 2 Q2 0 4 2 T8 2' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x left center / 8px 4px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath d='M0 2 Q2 0 4 2 T8 2' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x left center / 8px 4px;
+  clip-path: inset(0 100% 0 0);
+}
+.squiggle-link:hover::before, .about-links a:hover::before {
+  clip-path: inset(0 0 0 100%);
+}
+.squiggle-link:hover::after, .about-links a:hover::after {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .squiggle-link, .about-links a,
+  .sweep-text,
+  .squiggle-link::before, .about-links a::before,
+  .squiggle-link::after, .about-links a::after {
+    transition: none;
+  }
+}
+
+/* Red copy of an arrow, revealed left to right right after .sweep-text finishes */
+.sweep-arrow {
+  position: absolute;
+  inset: 0;
+  color: #9b111a;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.15s linear;
+}
+.group:hover .sweep-arrow {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep-arrow {
+    transition: none;
+  }
+}
+
+/* Arrow-first variant (arrow before the text): arrow reveals, then the text sweeps */
+.sweep-first:hover .sweep-arrow {
+  transition-delay: 0s;
+}
+.sweep-first:hover .sweep-text {
+  transition-delay: 0.15s;
+}

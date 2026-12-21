@@ -1,0 +1,352 @@
+---
+import Credit from "../components/Credit.astro";
+import Status from "../components/Status.astro";
+import About from "../components/sections/About.astro";
+import Contact from "../components/sections/Contact.astro";
+import Experience from "../components/sections/Experience.astro";
+import Projects from "../components/sections/Projects.astro";
+import Skills from "../components/sections/Skills.astro";
+import Layout from "../layouts/Layout.astro";
+import "@/styles/global.css";
+import { MapPin } from "lucide-react";
+
+import { pill } from "../lib/pill";
+import { getContact, getNavigation } from "../lib/sanity";
+import { linkClick } from "../lib/track";
+
+const pageTabTitle = "Xavier Khew";
+const { email } = await getContact();
+// Sidebar nav and page sections both follow this order (set in Sanity)
+const sections = await getNavigation();
+const sectionComponents = {
+  about: About,
+  experience: Experience,
+  projects: Projects,
+  skills: Skills,
+  contact: Contact,
+};
+---
+
+<Layout title={pageTabTitle}>
+  <div
+    id="scroll-progress"
+    aria-hidden="true"
+    class="fixed inset-x-0 top-0 z-30 h-0.5 origin-left scale-x-0 bg-primaryCTAColor"
+  ></div>
+  <div class="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <!-- Intro: sticky on desktop so name, nav and contact stay in reach -->
+    <aside class="pb-4 lg:sticky lg:top-[96px] lg:flex lg:h-[calc(100vh-12rem)] lg:flex-col lg:self-start">
+      <h1
+        class="rise text-xl font-semibold tracking-tight text-baseTextCTAColor lg:text-2xl"
+        style="--i:0"
+        transition:animate="slide"
+      >
+        Xavier Khew
+      </h1>
+      <p class="rise mt-3 text-base font-medium lg:text-lg" style="--i:1">
+        Software Engineer & Creative Technologist
+      </p>
+      <p
+        class="rise mt-4 max-w-sm text-sm leading-relaxed text-subTextColor"
+        style="--i:2"
+      >
+        I build interactive, pixel-perfect things that live on the web — and,
+        occasionally, vibe-code them.
+      </p>
+
+      <div
+        class="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-subTextColor"
+        style="--i:3"
+      >
+        <span class="inline-flex items-center gap-1">
+          <MapPin className="h-4 w-4" /> Subang Jaya, Malaysia
+        </span>
+        <Status />
+      </div>
+
+      <div class="rise mt-8 flex flex-wrap gap-3" style="--i:4">
+        <a
+          href={`mailto:${email}`}
+          data-umami-event={linkClick("Say hello")}
+          class={`${pill} bg-primaryCTAColor text-backgroundColor hover:bg-primaryCTAColorHover`}
+        >
+          Say hello
+        </a>
+        <a
+          href="#projects"
+          class={`${pill} border border-baseTextColor/15 hover:border-baseTextColor/40`}
+        >
+          See my work
+        </a>
+      </div>
+
+      <nav
+        aria-label="Sections"
+        class="rise mt-14 hidden lg:block"
+        style="--i:5"
+      >
+        <ul class="space-y-1">
+          {sections.map((s) => (
+            <li>
+              <a
+                href={`#${s.id}`}
+                data-nav={s.id}
+                class="nav-link group flex items-center gap-4 py-1.5 text-xs font-medium text-subTextColor no-underline hover:text-baseTextColor"
+              >
+                <span
+                  class="nav-rule h-px w-7 bg-subTextColor/50 transition-[width,background-color] duration-200 group-hover:w-10 group-hover:bg-baseTextColor"
+                  aria-hidden="true"
+                />
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div
+        class="rise mt-auto hidden items-center gap-5 pt-10 text-xs lg:flex"
+        style="--i:6"
+      >
+        <a
+          class="footer-link transition-transform duration-150 ease-out hover:-translate-y-0.5"
+          href="https://github.com/xk2800"
+          data-umami-event={linkClick("GitHub")}
+        >
+          <img
+            src="/GitHub_Invertocat_Black.svg"
+            alt="GitHub"
+            class="h-6 w-6"
+          />
+        </a>
+        <a
+          class="footer-link transition-transform duration-150 ease-out hover:-translate-y-0.5"
+          href="https://www.linkedin.com/in/xavier-khew/"
+          data-umami-event={linkClick("LinkedIn")}
+        >
+          <img src="/InBug-Black.png" alt="LinkedIn" class="h-6 w-[1.65rem]" />
+        </a>
+      </div>
+    </aside>
+
+    <div class="min-w-0">
+      {sections.map(({ id }, i) => {
+        const Section = sectionComponents[id];
+        return <Section first={i === 0} />;
+      })}
+
+      <!-- footer -->
+      <footer class="mt-24 border-t border-baseTextColor/10 pt-8 text-xs text-subTextColor">
+        <Credit />
+        <p class="mt-4 max-w-xl leading-relaxed">
+          Designed in Figma, coded in Visual Studio Code. Built using Astro,
+          Tailwind CSS and Shadcn. Icons from Boostrap Icons. Deployed on Github
+          Pages. All text are set in Lexend Deca typeface.
+        </p>
+      </footer>
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4e4e4e;
+  }
+  .section-heading::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgb(24 24 24 / 0.1);
+  }
+  .nav-link[aria-current] {
+    color: #0f0f0f;
+  }
+  .nav-link[aria-current] .nav-rule {
+    width: 3.5rem;
+    background: #9b111a;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  const COPY =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+  const CHECK =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="#9b111a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  // Re-run on every navigation: the router swaps the DOM without a reload.
+  let obs: IntersectionObserver | undefined;
+  let reveal: IntersectionObserver | undefined;
+  let scrollCtl: AbortController | undefined;
+
+  const replay = (el: HTMLElement, html: string) => {
+    el.innerHTML = html;
+    el.classList.remove("swap-in");
+    void el.offsetWidth; // restart the animation
+    el.classList.add("swap-in");
+  };
+
+  document.addEventListener("astro:page-load", () => {
+    obs?.disconnect();
+    reveal?.disconnect();
+    scrollCtl?.abort();
+
+    // Scroll progress bar (smoothed toward the real position)
+    const bar = document.getElementById("scroll-progress");
+    if (bar) {
+      scrollCtl = new AbortController();
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let shown = 0,
+        raf = 0;
+      const target = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        return max > 0 ? Math.min(1, scrollY / max) : 0;
+      };
+      const tick = () => {
+        const t = target();
+        shown = reduce ? t : shown + (t - shown) * 0.25;
+        bar.style.transform = `scaleX(${shown})`;
+        raf = Math.abs(t - shown) > 0.001 ? requestAnimationFrame(tick) : 0;
+      };
+      addEventListener(
+        "scroll",
+        () => {
+          if (!raf) raf = requestAnimationFrame(tick);
+        },
+        { passive: true, signal: scrollCtl.signal },
+      );
+      tick();
+    }
+
+    // Reveal cards and draw section rules the first time they scroll into view
+    reveal = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          reveal!.unobserve(e.target);
+        }),
+      { rootMargin: "0px 0px 20% 0px" }, // fire before the card enters view, so no blank gap
+    );
+    document
+      .querySelectorAll(".reveal, [data-draw]")
+      .forEach((el) => reveal!.observe(el));
+
+    // Section heading glows when arriving via a #hash
+    const target = document.getElementById(location.hash.slice(1));
+    const heading = target?.querySelector<HTMLElement>(".section-heading");
+    if (heading) {
+      heading.classList.add("flash");
+      heading.addEventListener(
+        "animationend",
+        () => heading.classList.remove("flash"),
+        { once: true },
+      );
+    }
+
+    // Active section in the nav
+    const links = document.querySelectorAll<HTMLElement>("[data-nav]");
+    if (links.length) {
+      obs = new IntersectionObserver(
+        (entries) => {
+          const top = entries
+            .filter((e) => e.isIntersecting)
+            .sort(
+              (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+            )[0];
+          if (!top) return;
+          links.forEach((l) =>
+            l.toggleAttribute("aria-current", l.dataset.nav === top.target.id),
+          );
+        },
+        { rootMargin: "-20% 0px -60% 0px" },
+      );
+      links.forEach((l) => {
+        const el = document.getElementById(l.dataset.nav!);
+        if (el) obs!.observe(el);
+      });
+    }
+
+    // Copy email, with an icon/label swap
+    const copy = document.getElementById("copy-email");
+    const icon = document.getElementById("copy-icon");
+    const label = document.getElementById("copy-label");
+    if (copy && icon && label) {
+      const email = copy.dataset.email ?? "";
+      icon.innerHTML = COPY;
+      let timer: number | undefined; // reset timer
+      const reduce = () =>
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // the label's wrapper clips it, so one label-width moves it fully out of view
+      const offLeft = () => label.offsetWidth + 8; // + the wrapper's 8px fade zone
+      let busy = false;
+      // Label slides out to the left, then the new one slides in from the left; width glides in between
+      const swap = async (copied: boolean) => {
+        busy = true;
+        const quick = reduce();
+        if (!quick) {
+          copy.style.overflow = "hidden";
+          await label.animate(
+            [
+              { transform: "translateX(0)" },
+              { transform: `translateX(${-offLeft()}px)` },
+            ],
+            {
+              duration: 200,
+              easing: "cubic-bezier(0.7, 0, 0.84, 0)",
+              fill: "forwards",
+            },
+          ).finished;
+        }
+        const from = copy.offsetWidth;
+        copy.style.width = "";
+        copy.toggleAttribute("data-copied", copied);
+        replay(icon, copied ? CHECK : COPY);
+        label.textContent = copied ? "Copied" : email;
+        const to = copy.offsetWidth;
+        label.getAnimations().forEach((a) => a.cancel());
+        if (quick) {
+          busy = false;
+          return;
+        }
+        copy.style.width = `${from}px`;
+        copy.style.transitionProperty =
+          "width, transform, translate, scale, rotate, background-color, border-color";
+        copy.style.transitionDuration = "250ms";
+        void copy.offsetWidth; // flush so the width transition starts from `from`
+        copy.style.width = `${to}px`;
+        label.animate(
+          [
+            { transform: `translateX(${-offLeft()}px)` },
+            { transform: "translateX(0)" },
+          ],
+          { duration: 300, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+        );
+        setTimeout(() => {
+          copy.removeAttribute("style");
+          busy = false;
+        }, 310);
+      };
+      copy.addEventListener("click", async () => {
+        if (busy) return;
+        navigator.clipboard?.writeText(email).catch(() => {});
+        clearTimeout(timer);
+        await swap(true);
+        timer = window.setTimeout(() => swap(false), 1800);
+      });
+    }
+  });
+</script>
